@@ -1,14 +1,11 @@
 package Add_Password;
-
 import java.util.Scanner;
-
 import Data.UserChecker;
 import Data.UsersStorage;
 import Encyption.EncyptDecypt;
-import Exceptions.ExceptionsClass;
+
 
 public class AddPasswordClass {
-    ExceptionsClass exceptionObj = new ExceptionsClass();
     UsersStorage usersStorage = new UsersStorage();
     EncyptDecypt encyptDecypt = new EncyptDecypt();
     UserChecker userChecker = new UserChecker();
@@ -16,14 +13,16 @@ public class AddPasswordClass {
     Scanner sc = new Scanner(System.in);
     int numberOfPasswords = 0;
 
+
     public void addPasswordMethod() throws Exception {
         System.out.print("Enter New User = ");
         String userName = sc.nextLine();
         System.out.print("Enter New Password = ");
         String newPassword = sc.nextLine();
+        String encryptedPassword = encyptDecypt.encryptPassword(newPassword);
 
         if (!newPassword.matches(".*[^a-zA-Z0-9].*")) {
-            exceptionObj.passwordInputException();
+            System.out.println("Entered Password is weak\n Please Enter New Password\nUsing [A-Z] and [0-9] and also [Symbol]");
             return;
         }else if(userChecker.userExists(userName)){
             System.out.println("----------------------------");
@@ -32,8 +31,8 @@ public class AddPasswordClass {
             return;
         }
          else {
-                usersStorage.addUser(userName,encyptDecypt.encryptPassword(newPassword));
-                usersStorage.addPass(userName, newPassword);
+                usersStorage.addUser(userName,encryptedPassword);
+                usersStorage.addPass(userName,encryptedPassword);
                 System.out.println("SuccessFully Password Stored !!");
                 return;
         }
